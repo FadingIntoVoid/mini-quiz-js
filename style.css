@@ -17,7 +17,12 @@ body {
     text-align: center;
 }
 
-button {
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+button#proximaBtn {
     margin-top: 15px;
     padding: 10px 20px;
     border: none;
@@ -25,9 +30,10 @@ button {
     color: white;
     border-radius: 5px;
     cursor: pointer;
+    font-size: 16px;
 }
 
-button:hover {
+button#proximaBtn:hover {
     background-color: #0056b3;
 }
 
@@ -39,9 +45,16 @@ button:hover {
     border: 1px solid #007bff;
     border-radius: 5px;
     background-color: white;
+    color: #007bff;
     cursor: pointer;
+    font-size: 14px;
 }
 
 .opcao-btn:hover {
     background-color: #e6f0ff;
+}
+
+#resultado {
+    font-weight: bold;
+    margin-top: 10px;
 }
