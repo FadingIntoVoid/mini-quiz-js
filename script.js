@@ -37,6 +37,6 @@ function mostrarPergunta() {
         btn.addEventListener("click", () => checarResposta(index));
         opcoesEl.appendChild(btn);
     });
-
-    mostrarPergunta();
 }
+
+mostrarPergunta();
