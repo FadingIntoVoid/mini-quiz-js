@@ -40,3 +40,23 @@ function mostrarPergunta() {
 }
 
 mostrarPergunta();
+
+function checarResposta(indiceEscolhido) {
+    const atual = quiz[perguntaIndex];
+    if (indiceEscolhido === atual.correta) {
+        resultadoEl.textContent = "✅ Acertou!";
+    } else {
+        resultadoEl.textContent = "❌ Errou!";
+    }
+}
+
+proximaBtn.addEventListener("click", () => {
+    perguntaIndex++;
+    if (perguntaIndex < quiz.length) {
+        mostrarPergunta();
+    } else {
+        perguntaEl.textContent = "Fim do quiz!";
+        opcoesEl.innerHTML = "";
+        proximaBtn.style.display = "none";
+    }
+});
