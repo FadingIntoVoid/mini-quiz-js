@@ -17,3 +17,26 @@ const quiz = [
 ];
 
 let perguntaIndex = 0;
+
+const perguntaEl = document.getElementById("pergunta");
+const opcoesEl = document.getElementById("opcoes");
+const resultadoEl = document.getElementById("resultado");
+const proximaBtn = document.getElementById("proximaBtn");
+
+function mostrarPergunta() {
+    opcoesEl.innerHTML = "";
+    resultadoEl.innerHTML = "";
+
+    const atual = quiz[perguntaIndex];
+    perguntaEl.textContent = atual.pergunta;
+
+    atual.opcoes.forEach((opcao, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = opcao;
+        btn.classList.add("opcao-btn");
+        btn.addEventListener("click", () => checarResposta(index));
+        opcoesEl.appendChild(btn);
+    });
+
+    mostrarPergunta();
+}
