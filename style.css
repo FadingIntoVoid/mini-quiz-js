@@ -92,6 +92,7 @@ button#proximaBtn:hover {
 
 #reiniciarBtn {
     margin-top: 10px;
+    margin-bottom: 10px;
     padding: 10px;
     width: 100%;
     background-color: #6c757d;
