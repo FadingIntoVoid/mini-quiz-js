@@ -79,6 +79,11 @@ button#proximaBtn:hover {
     width: 100%;
 }
 
+.opcao-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 #resultado {
     font-weight: bold;
     margin-top: 10px;

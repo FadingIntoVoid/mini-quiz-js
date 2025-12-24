@@ -69,6 +69,11 @@ confirmarBtn.addEventListener("click", () => {
     }
 
     const atual = quiz[perguntaIndex];
+    const botoes = document.querySelectorAll(".opcao-btn");
+
+    botoes.forEach(btn => {
+        btn.disabled = true;
+    });
 
     if (opcaoSelecionada === atual.correta) {
         resultadoEl.textContent = "✅ Acertou!";
