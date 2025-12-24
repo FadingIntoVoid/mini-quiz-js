@@ -123,3 +123,12 @@ reiniciarBtn.addEventListener("click", () => {
 
     mostrarPergunta();
 });
+
+localStorage.setItem(
+    "resultadoQuiz",
+    JSON.stringify({
+        acertos: acertos,
+        total: quiz.length,
+        porcentagem: porcentagem
+    })
+);
