@@ -23,11 +23,14 @@ let acertos = 0;
 const perguntaEl = document.getElementById("pergunta");
 const opcoesEl = document.getElementById("opcoes");
 const resultadoEl = document.getElementById("resultado");
+const confirmarBtn = document.getElementById("confirmarBtn");
 const proximaBtn = document.getElementById("proximaBtn");
+const reiniciarBtn = document.getElementById("reiniciarBtn");
 
 function mostrarPergunta() {
     opcoesEl.innerHTML = "";
-    resultadoEl.innerHTML = "";
+    resultadoEl.textContent = "";
+    opcaoSelecionada = null;
 
     const atual = quiz[perguntaIndex];
     perguntaEl.textContent = atual.pergunta;
@@ -36,39 +39,20 @@ function mostrarPergunta() {
         const btn = document.createElement("button");
         btn.textContent = opcao;
         btn.classList.add("opcao-btn");
+
         btn.addEventListener("click", () => {
             opcaoSelecionada = index;
-            document.querySelectorAll(".opcao-btn").forEach(b => {
-                b.classList.remove("selecionada");
-            });
+
+            document.querySelectorAll(".opcao-btn").forEach(b =>
+                b.classList.remove("selecionada")
+            );
+
             btn.classList.add("selecionada");
         });
 
         opcoesEl.appendChild(btn);
     });
 }
-
-const resultadoSalvo = localStorage.getItem("resultadoQuiz");
-
-if (resultadoSalvo) {
-    const dados = JSON.parse(resultadoSalvo);
-
-    resultadoEl.textContent =
-        `Último resultado: ${dados.acertos}/${dados.total} (${dados.porcentagem}%)`;
-}
-
-mostrarPergunta();
-
-function checarResposta(indiceEscolhido) {
-    const atual = quiz[perguntaIndex];
-    if (indiceEscolhido === atual.correta) {
-        resultadoEl.textContent = "✅ Acertou!";
-    } else {
-        resultadoEl.textContent = "❌ Errou!";
-    }
-}
-
-const confirmarBtn = document.getElementById("confirmarBtn");
 
 confirmarBtn.addEventListener("click", () => {
     if (opcaoSelecionada === null) {
@@ -80,9 +64,7 @@ confirmarBtn.addEventListener("click", () => {
     const atual = quiz[perguntaIndex];
     const botoes = document.querySelectorAll(".opcao-btn");
 
-    botoes.forEach(btn => {
-        btn.disabled = true;
-    });
+    botoes.forEach(btn => btn.disabled = true);
 
     if (opcaoSelecionada === atual.correta) {
         resultadoEl.textContent = "✅ Acertou!";
@@ -115,11 +97,19 @@ proximaBtn.addEventListener("click", () => {
         const porcentagem = Math.round((acertos / quiz.length) * 100);
 
         resultadoEl.style.color = "#333";
-        resultadoEl.textContent = `Você acertou ${acertos} de ${quiz.length} perguntas - (${porcentagem}%)`;
+        resultadoEl.textContent =
+            `Você acertou ${acertos} de ${quiz.length} perguntas (${porcentagem}%)`;
+
+        localStorage.setItem(
+            "resultadoQuiz",
+            JSON.stringify({
+                acertos: acertos,
+                total: quiz.length,
+                porcentagem: porcentagem
+            })
+        );
     }
 });
-
-const reiniciarBtn = document.getElementById("reiniciarBtn");
 
 reiniciarBtn.addEventListener("click", () => {
     perguntaIndex = 0;
@@ -133,11 +123,4 @@ reiniciarBtn.addEventListener("click", () => {
     mostrarPergunta();
 });
 
-localStorage.setItem(
-    "resultadoQuiz",
-    JSON.stringify({
-        acertos: acertos,
-        total: quiz.length,
-        porcentagem: porcentagem
-    })
-);
+mostrarPergunta();
