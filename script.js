@@ -48,6 +48,15 @@ function mostrarPergunta() {
     });
 }
 
+const resultadoSalvo = localStorage.getItem("resultadoQuiz");
+
+if (resultadoSalvo) {
+    const dados = JSON.parse(resultadoSalvo);
+
+    resultadoEl.textContent =
+        `Último resultado: ${dados.acertos}/${dados.total} (${dados.porcentagem}%)`;
+}
+
 mostrarPergunta();
 
 function checarResposta(indiceEscolhido) {
