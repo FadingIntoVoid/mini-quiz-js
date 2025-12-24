@@ -101,7 +101,23 @@ proximaBtn.addEventListener("click", () => {
         opcoesEl.innerHTML = "";
         confirmarBtn.style.display = "none";
         proximaBtn.style.display = "none";
+        reiniciarBtn.style.display = "inline-block";
+
         resultadoEl.style.color = "#333";
         resultadoEl.textContent = `Você acertou ${acertos} de ${quiz.length} perguntas`;
     }
+});
+
+const reiniciarBtn = document.getElementById("reiniciarBtn");
+
+reiniciarBtn.addEventListener("click", () => {
+    perguntaIndex = 0;
+    acertos = 0;
+    opcaoSelecionada = null;
+
+    reiniciarBtn.style.display = "none";
+    confirmarBtn.style.display = "inline-block";
+    proximaBtn.style.display = "inline-block";
+
+    mostrarPergunta();
 });
