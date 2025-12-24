@@ -82,6 +82,12 @@ confirmarBtn.addEventListener("click", () => {
     } else {
         resultadoEl.textContent = "❌ Errou!";
         resultadoEl.style.color = "red";
+
+        botoes.forEach((btn, index) => {
+            if (index === atual.correta) {
+                btn.classList.add("correta");
+            }
+        });
     }
 });
 

@@ -84,6 +84,12 @@ button#proximaBtn:hover {
     cursor: not-allowed;
 }
 
+.opcao-btn.correta {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
 #resultado {
     font-weight: bold;
     margin-top: 10px;
