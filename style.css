@@ -54,6 +54,31 @@ button#proximaBtn:hover {
     background-color: #e6f0ff;
 }
 
+.opcao-btn.selecionada {
+    background-color: #007bff;
+    color: white;
+}
+
+#confirmarBtn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#confirmarBtn:hover {
+    background-color: #1e7e34;
+}
+
+#confirmarBtn,
+#proximaBtn {
+    width: 100%;
+}
+
 #resultado {
     font-weight: bold;
     margin-top: 10px;

@@ -17,6 +17,8 @@ const quiz = [
 ];
 
 let perguntaIndex = 0;
+let opcaoSelecionada = null;
+let acertos = 0;
 
 const perguntaEl = document.getElementById("pergunta");
 const opcoesEl = document.getElementById("opcoes");
@@ -34,7 +36,14 @@ function mostrarPergunta() {
         const btn = document.createElement("button");
         btn.textContent = opcao;
         btn.classList.add("opcao-btn");
-        btn.addEventListener("click", () => checarResposta(index));
+        btn.addEventListener("click", () => {
+            opcaoSelecionada = index;
+            document.querySelectorAll(".opcao-btn").forEach(b => {
+                b.classList.remove("selecionada");
+            });
+            btn.classList.add("selecionada");
+        });
+
         opcoesEl.appendChild(btn);
     });
 }
@@ -50,13 +59,38 @@ function checarResposta(indiceEscolhido) {
     }
 }
 
+const confirmarBtn = document.getElementById("confirmarBtn");
+
+confirmarBtn.addEventListener("click", () => {
+    if (opcaoSelecionada === null) {
+        resultadoEl.textContent = "Selecione uma opção!";
+        resultadoEl.style.color = "orange";
+        return;
+    }
+
+    const atual = quiz[perguntaIndex];
+
+    if (opcaoSelecionada === atual.correta) {
+        resultadoEl.textContent = "✅ Acertou!";
+        resultadoEl.style.color = "green";
+        acertos++;
+    } else {
+        resultadoEl.textContent = "❌ Errou!";
+        resultadoEl.style.color = "red";
+    }
+});
+
 proximaBtn.addEventListener("click", () => {
     perguntaIndex++;
+
     if (perguntaIndex < quiz.length) {
         mostrarPergunta();
     } else {
-        perguntaEl.textContent = "Fim do quiz!";
+        perguntaEl.textContent = "Fim do Quiz 🎉";
         opcoesEl.innerHTML = "";
+        confirmarBtn.style.display = "none";
         proximaBtn.style.display = "none";
+        resultadoEl.style.color = "#333";
+        resultadoEl.textContent = `Você acertou ${acertos} de ${quiz.length} perguntas`;
     }
 });
