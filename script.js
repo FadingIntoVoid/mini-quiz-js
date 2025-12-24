@@ -103,8 +103,10 @@ proximaBtn.addEventListener("click", () => {
         proximaBtn.style.display = "none";
         reiniciarBtn.style.display = "inline-block";
 
+        const porcentagem = Math.round((acertos / quiz.length) * 100);
+
         resultadoEl.style.color = "#333";
-        resultadoEl.textContent = `Você acertou ${acertos} de ${quiz.length} perguntas`;
+        resultadoEl.textContent = `Você acertou ${acertos} de ${quiz.length} perguntas - (${porcentagem}%)`;
     }
 });
 
